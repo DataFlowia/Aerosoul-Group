@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroSoul Group | Helipuerto Autódromo — Modelo de Negocio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-body: #050505;
+      --bg-surface: #0c0d12;
+      --bg-card: #10121a;
+      --bg-elevated: #161924;
+      --cyan: #00f0ff;
+      --cyan-soft: rgba(0, 240, 255, 0.14);
+      --magenta: #ff007f;
+      --magenta-soft: rgba(255, 0, 127, 0.15);
+      --text-main: #f3f6fc;
+      --text-muted: #9aa3b8;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Roboto', 'Poppins', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 0, 127, 0.08), transparent 38%);
+    }
+
+    /* Header Sticky */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 5, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+      padding: 0.85rem 1.25rem;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+    }
+
+    .brand-title {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-neon {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-neon:hover {
+      background: rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-neon.magenta {
+      border-color: rgba(255, 0, 127, 0.5);
+      background: rgba(255, 0, 127, 0.1);
+      color: #ff66b2;
+    }
+
+    .btn-neon.magenta:hover {
+      background: rgba(255, 0, 127, 0.22);
+      box-shadow: 0 0 14px rgba(255, 0, 127, 0.35);
+    }
+
+    /* Main Layout (Mobile First) */
+    .main-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.8rem 1rem 3rem;
+      flex: 1;
+    }
+
+    @media (min-width: 768px) {
+      .main-container {
+        padding: 2rem 1.5rem 3.5rem;
+      }
+    }
+
+    /* Hero KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Perimeter Laser / Neon Border Card */
+    .perimeter-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      padding: 1px;
+      overflow: hidden;
+      transition: transform 0.3s var(--transition-smooth);
+    }
+
+    .perimeter-card::before {
+      content: "";
+      position: absolute;
+      inset: -120%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 240deg,
+        var(--cyan) 285deg,
+        var(--magenta) 325deg,
+        var(--cyan) 355deg,
+        transparent 360deg
+      );
+      opacity: 0;
+      animation: spinPerimeter 3.6s linear infinite;
+      animation-play-state: paused;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .perimeter-card:hover::before,
+    .perimeter-card:focus-within::before {
+      opacity: 1;
+      animation-play-state: running;
+    }
+
+    .perimeter-card:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes spinPerimeter {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-card);
+      border-radius: calc(var(--radius-lg) - 1px);
+      padding: 1.25rem;
+      height: 100%;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-value.accent-magenta {
+      color: var(--magenta);
+    }
+
+    .kpi-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Accordion Stack */
+    .accordion-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      text-align: left;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    .trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .section-badge {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      white-space: nowrap;
+    }
+
+    .section-badge.magenta {
+      background: var(--magenta-soft);
+      color: #ff66b2;
+      border-color: rgba(255, 0, 127, 0.4);
+    }
+
+    .accordion-title {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      font-size: clamp(1.02rem, 1.8vw, 1.25rem);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .chevron-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--bg-elevated);
+      color: var(--cyan);
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--transition-smooth), background 0.25s ease, color 0.25s ease;
+    }
+
+    .accordion-card.is-open .chevron-icon {
+      transform: rotate(180deg);
+      background: var(--magenta-soft);
+      color: var(--magenta);
+    }
+
+    /* Smooth Grid Height & Opacity Collapse */
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.45s var(--transition-smooth),
+        opacity 0.35s ease;
+    }
+
+    .accordion-card.is-open .accordion-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-overflow {
+      overflow: hidden;
+    }
+
+    .accordion-body {
+      padding: 0 1.35rem 1.4rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.15rem;
+    }
+
+    /* Content Grids & Tables */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 860px) {
+      .two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sub-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+
+    .sub-panel h4 {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      color: var(--cyan);
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sub-panel h4.magenta-text {
+      color: #ff66b2;
+    }
+
+    .styled-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+    }
+
+    .styled-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      color: #dce3f0;
+    }
+
+    .styled-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .styled-list.magenta-bullets li::before {
+      color: var(--magenta);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 0.72rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: rgba(0, 240, 255, 0.08);
+      color: var(--cyan);
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .highlight-row td {
+      background: rgba(255, 0, 127, 0.08);
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .phase-card {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .phase-card:nth-child(even) {
+      border-left-color: var(--magenta);
+    }
+
+    .phase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .phase-name {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .phase-time {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .milestone-box {
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(0, 240, 255, 0.07);
+      border: 1px dashed rgba(0, 240, 255, 0.35);
+      font-size: 0.86rem;
+      color: #d7f8ff;
+    }
+
+    .quote-note {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 0, 127, 0.07);
+      border-left: 3px solid var(--magenta);
+      font-size: 0.9rem;
+      color: #f6e7ef;
+    }
+
+    /* Footer Corporativo */
+    .site-footer {
+      border-top: 1px solid rgba(255, 0, 127, 0.25);
+      background: #050505;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-line {
+      color: var(--cyan);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* --- Capa comercial y atmósfera aerostática --- */
+    body { position: relative; isolation: isolate; }
+    .balloon-atmosphere {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 82% 24%, rgba(0,240,255,.075), transparent 34%),
+        radial-gradient(ellipse at 18% 72%, rgba(255,0,127,.055), transparent 36%);
+    }
+    .ambient-balloon {
+      position: absolute; width: clamp(170px, 25vw, 340px); height: auto;
+      top: 16%; right: -2.5%; opacity: .62;
+      filter: drop-shadow(0 0 28px rgba(0,240,255,.16));
+      animation: balloonDrift 19s ease-in-out infinite;
+      transform-origin: 50% 45%;
+    }
+    @keyframes balloonDrift {
+      0%,100% { transform: translate3d(0,0,0) rotate(-2deg); }
+      50% { transform: translate3d(-20px,-22px,0) rotate(2deg); }
+    }
+    .commercial-hero {
+      position: relative; min-height: 390px; display: flex; align-items: center;
+      justify-content: space-between; gap: 2rem; padding: clamp(2rem,6vw,5rem);
+      margin: .25rem 0 2rem; overflow: hidden; border-radius: 28px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(112deg, rgba(8,13,24,.96) 0%, rgba(8,13,24,.88) 56%, rgba(8,13,24,.43) 100%);
+      box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.08);
+    }
+    .commercial-hero::before {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background: linear-gradient(110deg, transparent 35%, rgba(0,240,255,.07), transparent 72%);
+    }
+    .hero-copy { position:relative; z-index:1; max-width:760px; }
+    .hero-eyebrow { display:flex; align-items:center; gap:.65rem; color:#a9eefa; font-size:.72rem;
+      font-weight:700; letter-spacing:.19em; margin-bottom:1.35rem; }
+    .eyebrow-dot { width:8px; height:8px; border-radius:50%; background:var(--cyan);
+      box-shadow:0 0 15px var(--cyan); }
+    .commercial-hero h1 { max-width:720px; font-family:'Poppins','Roboto',sans-serif;
+      font-size:clamp(2.25rem,5.3vw,4.7rem); line-height:1.08; letter-spacing:-.055em;
+      font-weight:700; color:#fff; }
+    .commercial-hero h1 span { display:block; color:transparent;
+      background:linear-gradient(90deg,var(--cyan),#b6eaff 48%,#ff69b4);
+      -webkit-background-clip:text; background-clip:text; }
+    .hero-lead { max-width:620px; margin:1.25rem 0 1.7rem; color:#c4ccdc;
+      font-size:clamp(1rem,1.5vw,1.15rem); line-height:1.75; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:.8rem; }
+    .hero-button { display:inline-flex; align-items:center; justify-content:center; gap:.8rem;
+      min-height:48px; padding:.78rem 1.25rem; border-radius:999px; text-decoration:none;
+      font-family:'Poppins','Roboto',sans-serif; font-size:.86rem; font-weight:700;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease; }
+    .hero-button:hover { transform:translateY(-3px); }
+    .hero-button.primary { color:#041014; background:linear-gradient(100deg,#00f0ff,#8beeff);
+      box-shadow:0 8px 28px rgba(0,240,255,.2); }
+    .hero-button.primary:hover { box-shadow:0 12px 34px rgba(0,240,255,.34); }
+    .hero-button.secondary { color:#f5f7fc; border:1px solid rgba(255,255,255,.25);
+      background:rgba(255,255,255,.055); }
+    .hero-button.secondary:hover { background:rgba(255,255,255,.12); }
+    .hero-footnote { margin-top:2rem; color:#8793a9; font-size:.68rem; letter-spacing:.2em; font-weight:700; }
+    .hero-side-note { position:relative; z-index:1; display:flex; align-items:center; gap:1rem;
+      color:#9ba8bb; font-size:.66rem; line-height:1.7; letter-spacing:.16em; text-align:left; }
+    .hero-side-note strong { color:#fff; font-size:.8rem; }
+    .side-line { width:42px; height:1px; background:linear-gradient(90deg,var(--cyan),var(--magenta)); }
+    .kpi-grid { position:relative; z-index:1; }
+    .perimeter-card { box-shadow:0 12px 35px rgba(0,0,0,.16); }
+    .card-inner, .sub-panel { backdrop-filter:blur(10px); }
+    .accordion-trigger:focus-visible, .btn-neon:focus-visible, .hero-button:focus-visible {
+      outline:2px solid var(--cyan); outline-offset:4px;
+    }
+    @media (max-width:760px) {
+      .commercial-hero { min-height:0; padding:2rem 1.35rem; border-radius:21px; }
+      .hero-side-note { display:none; }
+      .ambient-balloon { top:20%; right:-18%; width:230px; opacity:.32; }
+      .hero-lead { max-width:95%; }
+      .hero-actions { align-items:stretch; }
+      .hero-button { width:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important;
+        animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <!-- Logotipo corporativo embebido en formato Base64 (SVG data URI) -->
+        <img
+          class="brand-logo"
+          alt="Logo AeroSoul Group y DataflowIA"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5PSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMGYwZmYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZjAwN2YiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMDkwYjEwIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTY0IDIyTDk0IDg0SDc0TDY0IDYyTDU0IDg0SDM0WiIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iOTciIHI9IjUiIGZpbGw9IiMwMGYwZmYiLz48L3N2Zz4="
+        />
+        <div>
+          <div class="brand-title">HELIPUERTO AUTÓDROMO | AEROSOUL GROUP</div>
+          <div class="brand-subtitle">Applepeels Inc. (RUT 77.830.786-3) — Modelo de Negocio &amp; Ruta Crítica</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="btn-neon" id="expandAllBtn">Expandir Todo</button>
+        <button type="button" class="btn-neon magenta" id="collapseAllBtn">Colapsar Todo</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="balloon-atmosphere" aria-hidden="true">
+    <svg class="ambient-balloon" viewBox="0 0 260 390" role="presentation">
+      <defs>
+        <linearGradient id="balloonShell" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#00f0ff"/>
+          <stop offset=".48" stop-color="#6d74bd"/>
+          <stop offset="1" stop-color="#ff007f"/>
+        </linearGradient>
+        <linearGradient id="basketGlow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f6d49a"/>
+          <stop offset="1" stop-color="#a86b3c"/>
+        </linearGradient>
+      </defs>
+      <path d="M130 14 C55 14 15 78 29 151 C39 205 80 239 112 260 L148 260 C180 239 221 205 231 151 C245 78 205 14 130 14Z"
+            fill="url(#balloonShell)" fill-opacity=".17" stroke="#b6f8ff" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M130 17 L130 260 M73 35 C90 90 98 170 112 260 M187 35 C170 90 162 170 148 260"
+            fill="none" stroke="#d8fbff" stroke-opacity=".22" stroke-width="2"/>
+      <path d="M112 260 L148 260 L139 291 L121 291Z" fill="#d7e4ee" fill-opacity=".48"/>
+      <path d="M121 291 L139 291 L145 320 L115 320Z" fill="url(#basketGlow)" fill-opacity=".75" stroke="#f8d9ad" stroke-opacity=".7"/>
+      <path d="M112 260 L121 291 M148 260 L139 291" stroke="#eafaff" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="130" cy="142" r="57" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <main class="main-container">
+    <section class="commercial-hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> EXPERIENCIA · TURISMO · INNOVACIÓN</div>
+        <h1 id="hero-title">Una nueva forma de <span>mirar la ciudad</span>.</h1>
+        <p class="hero-lead">Un concepto de entretenimiento aéreo premium que conecta emoción, gastronomía, cultura y turismo en una experiencia panorámica 360°.</p>
+        <div class="hero-actions">
+          <a class="hero-button primary" href="#dashboardAccordions">Explorar el proyecto <span aria-hidden="true">↗</span></a>
+          <a class="hero-button secondary" href="#resumen-ejecutivo">Ver cifras clave</a>
+        </div>
+        <p class="hero-footnote">HELIPUERTO AUTÓDROMO · AEROSOUL GROUP</p>
+      </div>
+      <div class="hero-side-note">
+        <span class="side-line"></span>
+        <span>EL CIELO COMO<br><strong>NUEVO DESTINO</strong></span>
+      </div>
+    </section>
+
+    <!-- Resumen Ejecutivo en KPIs -->
+    <section class="kpi-grid" id="resumen-ejecutivo" aria-label="Indicadores clave del modelo">
+      <div class="perimeter-card">
+        <div class="card-inner">
+          <div class="kpi-label">Ingreso Anual Neto Estimado</div>
+          <div class="kpi-value">USD $11.830.000</div>
+          <div class="kpi-meta">169 eventos/año × USD $70.000 (200 PAX × USD $350; CLP $14.077.700.000)</div>
+        </div>
+      </div>
+
+      <div class="perimeter-card">
+        <div class="card-inner">
+          <div class="kpi-label">Utilidad Estimada (Año Base)</div>
+          <div class="kpi-value accent-magenta">USD $9.687.756</div>
+          <div class="kpi-meta">Ingreso neto USD $11.830.000 menos inversión USD $2.142.244 (sin IVA)</div>
+        </div>
+      </div>
+
+      <div class="perimeter-card">
+        <div class="card-inner">
+          <div class="kpi-label">Capacidad &amp; Paquetes Lujo</div>
+          <div class="kpi-value">30 PAX + Piloto</div>
+          <div class="kpi-meta">Globo helio cautivo · Paquetes USD $1.500–$3.000 p/p · Chef table +USD $500</div>
+        </div>
+      </div>
+
+      <div class="perimeter-card">
+        <div class="card-inner">
+          <div class="kpi-label">Meta Operacional &amp; QA</div>
+          <div class="kpi-value accent-magenta">0 Incidentes</div>
+          <div class="kpi-meta">Ocupación &gt;70% · Satisfacción &gt;90% · 1.º LATAM en Santiago, foco Bs. As.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secciones Colapsables -->
+    <section class="accordion-stack" id="dashboardAccordions">
+
+      <!-- 1. Alianza, Propósito Circular y Contexto Regional -->
+      <article id="vision-proyecto" class="perimeter-card accordion-card is-open">
+        <div class="card-inner" style="padding:0;">
+          <button type="button" class="accordion-trigger" aria-expanded="true">
+            <span class="trigger-left">
+              <span class="section-badge">01 · ALIANZA &amp; VISIÓN</span>
+              <span class="accordion-title">Economía Circular, Propósito Social y Expansión LATAM</span>
+            </span>
+            <span class="chevron-icon">▾</span>
+          </button>
+          <div class="accordion-collapse">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="two-col">
+                  <div class="sub-panel">
+                    <h4>Sinergia, Identidad y Obra Social</h4>
+                    <ul class="styled-list">
+                      <li>Comunicación dirigida a Víctor (con mención a Rodrigo y al equipo) desde <strong>Applepeels Inc.</strong> (RUT 77.830.786-3, Camino Real 4681, Lo Barnechea, Santiago, Chile) y <strong>AeroSoul Group</strong>.</li>
+                      <li>Enfoque en transición de <strong>economía lineal a circular</strong>, re-socialización, vuelta al origen y visibilización de identidad.</li>
+                      <li>Vinculación con comunidades rezagadas y fundaciones sociales (personas en riesgo y/o capacidades diferenciales) con destino de parte de utilidades a obra social.</li>
+                      <li>Posibilidad de representación territorial para LATAM y acuerdos de confidencialidad (NDA) recíprocos.</li>
+                    </ul>
+                  </div>
+                  <div class="sub-panel">
+                    <h4 class="magenta-text">Despliegue Regional: Santiago y Buenos Aires</h4>
+                    <ul class="styled-list magenta-bullets">
+                      <li>Experiencia empírica validada en otros <strong>15 países</strong>; sin operación aún en LATAM.</li>
+                      <li>Primer hito proyectado en <strong>Santiago de Chile</strong>, con impulso prioritario en <strong>Autódromo de Buenos Aires</strong> por celeridad de homologación FIA.</li>
+                      <li>Ubicaciones evaluadas en Buenos Aires: se descartaron Hipódromos de Palermo y San Isidro y Puerto Madero en favor del Autódromo de Bs. As.</li>
+                      <li>Automatización de sistemas clave para eficiencia operativa, control en línea de roles, marketing/funnel y cumplimiento Gantt.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Antesala del Proyecto (7 Ejes Técnicos y Operativos) -->
+      <article id="modelo-financiero" class="perimeter-card accordion-card is-open">
+        <div class="card-inner" style="padding:0;">
+          <button type="button" class="accordion-trigger" aria-expanded="true">
+            <span class="trigger-left">
+              <span class="section-badge">02 · ANTESALA</span>
+              <span class="accordion-title">Factibilidad, Obras Civiles, Globo Cautivo y Equipos</span>
+            </span>
+            <span class="chevron-icon">▾</span>
+          </button>
+          <div class="accordion-collapse">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="two-col">
+                  <div class="sub-panel">
+                    <h4>1. Factibilidad y 2. Diseño / Obras Civiles</h4>
+                    <ul class="styled-list">
+                      <li>Estudio de mercado turístico con estadística desde <strong>1993</strong> (demanda, competencia, precios, capacidad).</li>
+                      <li>Factibilidad técnica (meteorología, espacio aéreo, accesibilidad) y legal (permisos aeronáuticos, municipales, impacto ambiental).</li>
+                      <li>Obras civiles: plataforma de lanzamiento reforzada, torre de anclaje, sala de control, accesos, iluminación, sistemas contra incendios y áreas de servicio.</li>
+                    </ul>
+                  </div>
+                  <div class="sub-panel">
+                    <h4 class="magenta-text">3. Equipos/Tecnología y 4. Equipos de Trabajo</h4>
+                    <ul class="styled-list magenta-bullets">
+                      <li><strong>Globo aerostático de helio [He]</strong> turístico certificado, cautivo, capacidad <strong>30 pasajeros + Piloto</strong>.</li>
+                      <li>Seguridad: arneses, barandillas, monitoreo meteorológico; sistemas de ticketing, control automatizado y mantenimiento preventivo.</li>
+                      <li>Equipos: dirección del proyecto, ingenierías (civiles, aeronáuticos propios, arquitectos, contratistas), operación/mantenimiento y supervisión QA.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="two-col" style="margin-top:1rem;">
+                  <div class="sub-panel">
+                    <h4>5. Negocio y Participación</h4>
+                    <ul class="styled-list">
+                      <li>Inversores privados/públicos y sponsors (mención a Mercado Libre/F1/Franco y ticketera <strong>Fever</strong>).</li>
+                      <li>Tickets, eventos privados, paquetes turísticos, empleo local, inclusión de emprendedores y tarifas preferenciales.</li>
+                    </ul>
+                  </div>
+                  <div class="sub-panel">
+                    <h4 class="magenta-text">6. Impacto Social y 7. Quality Automation [QA]</h4>
+                    <ul class="styled-list magenta-bullets">
+                      <li>Recuperación de áreas verdes, ícono urbano, visitas escolares, difusión científica y proyección internacional.</li>
+                      <li>QA: checklists diarios (clima, anclajes, globo), protocolos de emergencia automatizados, inspecciones trimestrales y auditorías externas.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Propuesta de Valor, Experiencia Sensorial y Modelo de Ingresos -->
+      <article class="perimeter-card accordion-card">
+        <div class="card-inner" style="padding:0;">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span class="trigger-left">
+              <span class="section-badge magenta">03 · PROPUESTA &amp; INGRESOS</span>
+              <span class="accordion-title">Santuario Aéreo 360°, Turismo de Lujo y Fuentes de Ingreso</span>
+            </span>
+            <span class="chevron-icon">▾</span>
+          </button>
+          <div class="accordion-collapse">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="two-col">
+                  <div class="sub-panel">
+                    <h4>Curaduría en Movimiento &amp; Valor Agregado</h4>
+                    <ul class="styled-list">
+                      <li>Intersección entre cielo, ciencia y emoción humana: galería sensorial, aula viva, mesa compartida y escenario cultural en suspensión.</li>
+                      <li>Entorno 360° sensorial (iluminación, aromas, texturas, sonido), cultural (relatos de origen/productores) y educativo (física de aerostatos).</li>
+                      <li>Experiencias de alta gastronomía, astronomía, vuelo nocturno, música en vivo y eventos corporativos/privados.</li>
+                      <li>Referencia gastronómica/sostenible (Bodega Bistró, Ambrosía, Carolina Bazán, Bodega Del Alto), adaptable a marcas argentinas.</li>
+                    </ul>
+                  </div>
+                  <div class="sub-panel">
+                    <h4 class="magenta-text">Estrategia Híbrida de Ingresos</h4>
+                    <ul class="styled-list magenta-bullets">
+                      <li><strong>Turismo de lujo internacional:</strong> "Nuestro País desde el Cielo + Astronomía + Arte &amp; Cultura" a <strong>USD $1.500 – USD $3.000 p/p</strong>.</li>
+                      <li><strong>Venta híbrida:</strong> volumen selecto (eventos privados/corporativos), productos exclusivos y mix escalable B2B / B2C.</li>
+                      <li><strong>Upselling:</strong> experiencias ultra premium y <em>Chef table</em> en altura por <strong>USD $500 extra p/p</strong>.</li>
+                      <li><strong>Sponsorship &amp; Membresías:</strong> auspicios anuales sin brandear el globo (cuidado comunitario) y club privado <em>Helipuerto Autódromo | AeroSoul</em>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Ruta Crítica: 7 Fases e Hitos -->
+      <article class="perimeter-card accordion-card">
+        <div class="card-inner" style="padding:0;">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span class="trigger-left">
+              <span class="section-badge">04 · RUTA CRÍTICA</span>
+              <span class="accordion-title">Fases 1 a 7, Hitos Clave y Variables de Adaptación</span>
+            </span>
+            <span class="chevron-icon">▾</span>
+          </button>
+          <div class="accordion-collapse">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="phase-card">
+                  <div class="phase-header">
+                    <span class="phase-name">Fase 1: Diagnóstico y Planificación Estratégica</span>
+                    <span class="phase-time">0–3 meses</span>
+                  </div>
+                  <p style="font-size:0.9rem;color:#dce3f0;">Mapeo de actores (municipalidad, ANAC/autoridad aeronáutica, turismo, comunidades), selección del lugar, criterios técnicos/logísticos y modelo de negocio.</p>
+                  <div class="milestone-box"><strong>Hito clave:</strong> Validación del lugar, permisos preliminares y compromiso de actores clave.</div>
+                </div>
+
+                <div class="phase-card">
+                  <div class="phase-header">
+                    <span class="phase-name">Fase 2: Infraestructura y Obras Civiles</span>
+                    <span class="phase-time">3–6 meses</span>
+                  </div>
+                  <p style="font-size:0.9rem;color:#dce3f0;">Constructora e ingeniería aeronáutica, plataforma reforzada, torre de anclaje, amarras, sala de control, boleterías, baños y áreas de espera.</p>
+                  <div class="milestone-box"><strong>Hito clave:</strong> Plataforma y obras civiles listas para recibir el globo.</div>
+                </div>
+
+                <div class="phase-card">
+                  <div class="phase-header">
+                    <span class="phase-name">Fase 3: Adquisición e Instalación Tecnológica</span>
+                    <span class="phase-time">3–9 meses</span>
+                  </div>
+                  <p style="font-size:0.9rem;color:#dce3f0;">Compra de globo cautivo certificado, redundancia de amarras, monitoreo meteorológico, software de reservas/ticketing, marketing/preventa y capacitación.</p>
+                  <div class="milestone-box"><strong>Hito clave:</strong> Globo instalado, certificado y listo para pruebas de operación.</div>
+                </div>
+
+                <div class="phase-card">
+                  <div class="phase-header">
+                    <span class="phase-name">Fase 4: Operación Piloto y Ajustes</span>
+                    <span class="phase-time">9–12 meses</span>
+                  </div>
+                  <p style="font-size:0.9rem;color:#dce3f0;">Vuelos de prueba supervisados por autoridad aeronáutica, ajustes de seguridad/mantenimiento y pruebas de flujo de pasajeros y embarque.</p>
+                  <div class="milestone-box"><strong>Hito clave:</strong> Certificación final de seguridad y operación validada.</div>
+                </div>
+
+                <div class="phase-card">
+                  <div class="phase-header">
+                    <span class="phase-name">Fase 5: Comercialización y Relación con Clientes</span>
+                    <span class="phase-time">Paralela a Fase 3</span>
+                  </div>
+                  <p style="font-size:0.9rem;color:#dce3f0;">Catálogo de experiencias, alianzas con agencias/hoteles/sponsors, canales directos (web, LinkedIn, app, WhatsApp/WhatsApp Business, RR.SS.) y tarifas para residentes/colegios.</p>
+                  <div class="milestone-box"><strong>Hito clave:</strong> Red de clientes y sponsors activos antes de la inauguración.</div>
+                </div>
+
+                <div class="phase-card">
+                  <div class="phase-header">
+                    <span class="phase-name">Fase 6: Evaluación de Impacto y Escalabilidad</span>
+                    <span class="phase-time">12–15 meses</span>
+                  </div>
+                  <p style="font-size:0.9rem;color:#dce3f0;">Medición de seguridad (0 incidentes), ocupación (&gt;70%), empleo local y satisfacción (&gt;90%), encuestas y roadmap de expansión regional.</p>
+                  <div class="milestone-box"><strong>Hito clave:</strong> Validación del impacto y roadmap de expansión.</div>
+                </div>
+
+                <div class="phase-card">
+                  <div class="phase-header">
+                    <span class="phase-name">Fase 7: Comunicación y Storytelling</span>
+                    <span class="phase-time">Transversal a todas las fases</span>
+                  </div>
+                  <p style="font-size:0.9rem;color:#dce3f0;">Narrativa del primer globo turístico cautivo en Latinoamérica, identidad visual, activaciones escolares/prensa y contenido con drones y cápsulas audiovisuales.</p>
+                  <div class="milestone-box"><strong>Hito clave:</strong> Proyecto posicionado como ícono turístico y urbano de la ciudad.</div>
+                </div>
+
+                <div class="sub-panel">
+                  <h4 class="magenta-text">Observaciones de Adaptabilidad</h4>
+                  <ul class="styled-list magenta-bullets">
+                    <li>Condiciones climáticas y estacionalidad (vientos, temporadas).</li>
+                    <li>Tiempos de aprobación de permisos aeronáuticos y municipales.</li>
+                    <li>Feedback continuo de la comunidad y visitantes.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Operación Anual, Modelo Financiero y Cierre Contractual -->
+      <article class="perimeter-card accordion-card is-open">
+        <div class="card-inner" style="padding:0;">
+          <button type="button" class="accordion-trigger" aria-expanded="true">
+            <span class="trigger-left">
+              <span class="section-badge magenta">05 · FINANZAS &amp; ACUERDO</span>
+              <span class="accordion-title">Operación Anual (169 Eventos), Números y Formalización</span>
+            </span>
+            <span class="chevron-icon">▾</span>
+          </button>
+          <div class="accordion-collapse">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Concepto / Parámetro</th>
+                        <th>Detalle Registrado en Documento</th>
+                        <th>Valor / Resultado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Temporada Alta (Verano)</td>
+                        <td>3 meses / 13 semanas × 4 eventos/semana</td>
+                        <td>52 eventos</td>
+                      </tr>
+                      <tr>
+                        <td>Temporada Regular</td>
+                        <td>9 meses / 39 semanas × 3 eventos/semana</td>
+                        <td>117 eventos</td>
+                      </tr>
+                      <tr>
+                        <td>Total Eventos Anuales</td>
+                        <td>Temporada alta + temporada regular</td>
+                        <td>169 eventos</td>
+                      </tr>
+                      <tr>
+                        <td>Ticket &amp; Capacidad por Evento</td>
+                        <td>Ticket promedio CLP $350.000 · 200 PAX × USD $350</td>
+                        <td>USD $70.000 / evento</td>
+                      </tr>
+                      <tr>
+                        <td>Ingreso Anual Neto</td>
+                        <td>169 eventos × USD $70.000 (Ingreso total CLP $14.077.700.000)</td>
+                        <td>USD $11.830.000</td>
+                      </tr>
+                      <tr>
+                        <td>Inversión Inicial</td>
+                        <td>Referencia registrada (USD $2,303,400 / USD $2.142.244; sin IVA)</td>
+                        <td>USD $2.142.244</td>
+                      </tr>
+                      <tr class="highlight-row">
+                        <td>Utilidad Estimada</td>
+                        <td>USD $11.830.000 − USD $2.142.244 (sin IVA)</td>
+                        <td>USD $9.687.756</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="quote-note">
+                  <strong>Observaciones finales y cierre (Mónica Vásquez Villanueva — CEO | Director Manager, AeroSoul Group / Applepeels Inc., <code>ceo@applepeelsinc.com</code> / <code>ceo@aerosoul.group</code>):</strong>
+                  Los valores no incluyen IVA, no incorporan aún el apalancamiento del servicio integral en eventos ni el manual extenso (que debe abrirse en equipo de escritorio y revisarse en sesión de al menos 2–3 horas). Se propone formalizar un contrato plurianual renovable (vía estructura societaria o tercerización de servicios) idealmente entre lunes y martes por la mañana antes de viajar a Argentina para enfocarse en implementación y expansión.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-line">• www.dataflowia.com • contacto@dataflowia.com • © 2026 todos los derechos reservados</div>
+  </footer>
+
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('.accordion-card');
+      const expandAllBtn = document.getElementById('expandAllBtn');
+      const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+      function setAccordionState(card, open) {
+        const trigger = card.querySelector('.accordion-trigger');
+        card.classList.toggle('is-open', open);
+        if (trigger) {
+          trigger.setAttribute('aria-expanded', String(open));
+        }
+      }
+
+      cards.forEach((card) => {
+        const trigger = card.querySelector('.accordion-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = card.classList.contains('is-open');
+          setAccordionState(card, !isOpen);
+        });
+      });
+
+      expandAllBtn.addEventListener('click', () => {
+        cards.forEach((card) => setAccordionState(card, true));
+      });
+
+      collapseAllBtn.addEventListener('click', () => {
+        cards.forEach((card) => setAccordionState(card, false));
+      });
+    })();
+  </script>
+</body>
+</html>
